@@ -4,34 +4,49 @@
 
 int main() {
 
-    // SHOPPING CART PROGRAM
+    // MAD LIBS GAME
 
-    char item[50] = "";
-    float price = 0.0f;
-    int quantity = 0;
-    char currency = '$';
-    float total = 0.0f;
+    char noun[50] = "";
+    char verb[50] = "";
+    char adjective1[50] = "";
+    char adjective2[50] = "";
+    char adjective3[50] = "";
 
-    printf("Welcome to the Shopping Cart Program!\n");
-    printf("What item would you like to add to your cart? ");
-    fgets(item, sizeof(item), stdin);
-    item[strcspn(item, "\n")] = '\0'; // Remove the newline character from the input
+    printf("Welcome to the Mad Libs Game!\n");
+    printf("Enter an adjective (description): ");
+    fgets(adjective1, sizeof(adjective1), stdin);
+    adjective1[strcspn(adjective1, "\n")] = 0; // Remove newline character
 
 
-    printf("What is the price of each? ");
-    scanf("%f", &price);
-    getchar(); // Consume the newline character left in the input buffer
+    printf("Enter a noun (animal or person): ");
+    fgets(noun, sizeof(noun), stdin);
+    noun[strcspn(noun, "\n")] = 0; // Remove newline character
 
-    printf("How many would you like to add? ");
-    scanf("%d", &quantity);
-    getchar(); // Consume the newline character left in the input buffer
+    printf("Enter an adjective: ");
+    fgets(adjective2, sizeof(adjective2), stdin);
+    adjective2[strcspn(adjective2, "\n")] = 0; // Remove newline character
+    printf("Enter a verb (ending with ing): ");
+    fgets(verb, sizeof(verb), stdin);
+    verb[strcspn(verb, "\n")] = 0; // Remove newline character
 
-    total = price * quantity;
+    printf("Enter an adjective: ");
+    fgets(adjective3, sizeof(adjective3), stdin);
+    adjective3[strcspn(adjective3, "\n")] = 0; // Remove newline character
 
-    printf("\nItem: %s\n", item);
-    printf("Price: %.2f %c\n", price, currency);
-    printf("Quantity: %d\n", quantity);
-    printf("Total: %.2f %c\n", total, currency);
+
+    printf("%s\n", noun);
+    printf("%s\n", adjective1);
+    printf("%s\n", adjective2);
+    printf("%s\n", verb);
+    printf("%s\n", adjective3);
+
+    printf("Once upon a time, there was a %s %s who loved %s. One day, while %s, they discovered a %s treasure!\n", adjective1, noun, verb, verb, adjective3);
+
+    printf("Today I went to a %s zoo. \n", adjective1);
+    printf("In an exhibit, I saw a %s. \n", noun);
+    printf("%s was %s and %s! \n", noun, adjective2, verb);
+    printf("I was %s! \n", adjective3);
+    printf("I couldn't believe my eyes! \n");
 
     return 0;
 }
